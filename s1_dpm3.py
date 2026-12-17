@@ -59,7 +59,7 @@ def failure_callback(context):
             headers={"Content-Type": "application/json"},
             data=json.dumps({
                 "status": "failed",
-                "dag_run_id": "{{ run_id }}"
+                "dag_run_id": dag_run_id
             })
         )
         fail_job_status.execute(context=context)

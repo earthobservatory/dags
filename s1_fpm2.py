@@ -64,14 +64,14 @@ def failure_callback(context):
             data=json.dumps({
                 # "request_id": "{{ var.json[run_id].request_id }}",  # Access run_id from XCom
                 "status": "failed",
-                "dag_run_id": "{{ run_id }}"
+                "dag_run_id": dag_run_id
             })
         )
         
         fail_job_status.execute(context=context)
         
         print(f"Updated status to failed for DAG run {dag_run_id}")
-    except requests.RequestException as http_error:
+    except Exception as http_error:
         print(f"Failed to update job status: {http_error}")
 
 

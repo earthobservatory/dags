@@ -78,14 +78,14 @@ def failure_callback(context):
             headers={"Content-Type": "application/json"},
             data=json.dumps({
                 "status": "failed",
-                "dag_run_id": "{{ run_id }}"
+                "dag_run_id": dag_run_id
             })
         )
 
         fail_job_status.execute(context=context)
 
         print(f"Updated status to failed for DAG run {dag_run_id}")
-    except requests.RequestException as http_error:
+    except Exception as http_error:
         print(f"Failed to update job status: {http_error}")
 
 

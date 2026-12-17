@@ -70,7 +70,7 @@ def failure_callback(context):
             data=json.dumps({
                 # "request_id": "{{ var.json[run_id].request_id }}",  # Access run_id from XCom
                 "status": "failed",
-                "dag_run_id": "{{ run_id }}"
+                "dag_run_id": dag_run_id
             })
         )
 
